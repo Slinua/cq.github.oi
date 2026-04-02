@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>密码显示切换</title>
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          background-color: #f5f7fa;
+          padding: 20px;
+      }
+
+      .container {
+          background-color: #ffffff;
+          border-radius: 10px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          padding: 30px;
+          width: 100%;
+          max-width: 400px;
+          text-align: center;
+      }
+
+      h1 {
+          color: #333;
+          margin-bottom: 25px;
+          font-size: 1.8rem;
+          font-weight: 600;
+      }
+
+      .input-container {
+          position: relative;
+          margin: 25px 0;
+      }
+
+      .password-input {
+          width: 100%;
+          padding: 12px 50px 12px 15px;
+          border: 1px solid #ddd;
+          border-radius: 6px;
+          font-size: 1rem;
+          transition: all 0.3s ease;
+          outline: none;
+      }
+
+      .password-input:focus {
+          border-color: #4a6cf7;
+          box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.2);
+      }
+
+      .toggle-btn {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #777;
+          font-size: 1rem;
+          transition: color 0.3s ease;
+          outline: none;
+          width: 35px;
+          height: 35px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+      }
+
+      .toggle-btn:hover {
+          background-color: #f0f5ff;
+          color: #4a6cf7;
+      }
+
+      .instructions {
+          margin-top: 25px;
+          padding: 15px;
+          background: #f8f9fa;
+          border-radius: 6px;
+          text-align: left;
+          font-size: 0.85rem;
+          color: #555;
+          border-left: 4px solid #4a6cf7;
+      }
+
+      .instructions h3 {
+          margin-bottom: 8px;
+          color: #333;
+          font-size: 1rem;
+      }
+
+      .instructions ul {
+          padding-left: 20px;
+      }
+
+      .instructions li {
+          margin-bottom: 5px;
+      }
+
+      .password-status {
+          margin-top: 10px;
+          font-size: 0.9rem;
+          color: #777;
+          min-height: 20px;
+          transition: color 0.3s ease;
+      }
+
+      @media (max-width: 450px) {
+          .container {
+              padding: 25px 20px;
+          }
+
+          h1 {
+              font-size: 1.5rem;
+          }
+      }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>密码显示切换功能</h1>
+
+  <div class="input-container">
+    <input type="password" class="password-input" id="password"
+           placeholder="请输入您的密码" autocomplete="off">
+    <button type="button" class="toggle-btn" id="togglePassword"
+            title="切换密码可见性">
+      <span id="toggleIcon">👁️</span>
+    </button>
+  </div>
+
+  <div class="password-status" id="passwordStatus">
+    密码已隐藏（小黑点显示模式）
+  </div>
+
+  <div class="instructions">
+    <h3>使用说明：</h3>
+    <ul>
+      <li>点击眼睛图标按钮可切换密码显示状态</li>
+      <li>默认情况下密码以小黑点形式隐藏</li>
+      <li>显示密码时请确保周围环境安全</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.getElementById('password');
+    const toggleButton = document.getElementById('togglePassword');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const passwordStatus = document.getElementById('passwordStatus');
+
+    let isPasswordVisible = false;
+
+    // 切换密码可见性
+    function togglePasswordVisibility() {
+      isPasswordVisible = !isPasswordVisible;
+
+      if (isPasswordVisible) {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = '👁️';
+        passwordStatus.textContent = '密码可见（明文显示模式）';
+        passwordStatus.style.color = '#e74c3c';
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = '👁️';
+        passwordStatus.textContent = '密码已隐藏（小黑点显示模式）';
+        passwordStatus.style.color = '#777';
+      }
+    }
+
+    toggleButton.addEventListener('click', togglePasswordVisibility);
+
+    // 添加键盘快捷键支持：Alt+P 切换密码可见性
+    document.addEventListener('keydown', function(event) {
+      if (event.altKey && event.key === 'p') {
+        togglePasswordVisibility();
+        event.preventDefault();
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>密码格式验证器</title>
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+          background-color: #f5f7fa;
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 20px;
+      }
+
+      .container {
+          background-color: white;
+          border-radius: 12px;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          padding: 40px;
+          width: 100%;
+          max-width: 450px;
+          text-align: center;
+      }
+
+      h1 {
+          color: #2c3e50;
+          margin-bottom: 30px;
+          font-size: 28px;
+      }
+
+      .input-group {
+          margin-bottom: 25px;
+          position: relative;
+      }
+
+      input {
+          width: 100%;
+          padding: 15px;
+          border: 2px solid #e0e5ec;
+          border-radius: 8px;
+          font-size: 16px;
+          transition: all 0.3s ease;
+          outline: none;
+      }
+
+      input:focus {
+          border-color: #3498db;
+          box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      }
+
+      .requirements {
+          text-align: left;
+          background-color: #f8f9fa;
+          padding: 15px;
+          border-radius: 8px;
+          margin-top: 20px;
+          font-size: 14px;
+          color: #555;
+      }
+
+      .requirements h3 {
+          margin-bottom: 10px;
+          color: #2c3e50;
+          font-size: 16px;
+      }
+
+      .requirements ul {
+          padding-left: 20px;
+      }
+
+      .requirements li {
+          margin-bottom: 8px;
+          position: relative;
+          display: flex;
+          align-items: center;
+      }
+
+      .requirement-icon {
+          margin-right: 10px;
+          font-size: 18px;
+      }
+
+      .valid {
+          color: #27ae60;
+      }
+
+      .invalid {
+          color: #e74c3c;
+      }
+
+      button {
+          background-color: #3498db;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          padding: 15px 30px;
+          font-size: 18px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          width: 100%;
+          font-weight: bold;
+      }
+
+      button:hover {
+          background-color: #2980b9;
+          transform: translateY(-2px);
+      }
+
+      button:active {
+          transform: translateY(0);
+      }
+
+      .strength-meter {
+          height: 5px;
+          background-color: #e0e5ec;
+          border-radius: 5px;
+          margin-top: 10px;
+          overflow: hidden;
+      }
+
+      .strength-fill {
+          height: 100%;
+          width: 0;
+          background-color: #e74c3c;
+          transition: width 0.3s ease, background-color 0.3s ease;
+      }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>密码格式验证器</h1>
+
+  <div class="input-group">
+    <input type="password" id="passwordInput" placeholder="请输入密码..." autocomplete="off">
+    <div class="strength-meter">
+      <div class="strength-fill" id="strengthFill"></div>
+    </div>
+  </div>
+
+  <button onclick="validatePassword()">验证密码格式</button>
+
+  <div class="requirements">
+    <h3>密码格式要求：</h3>
+    <ul>
+      <li>
+        <span class="requirement-icon" id="uppercaseIcon">❌</span>
+        <span>至少一个大写字母 (A-Z)</span>
+      </li>
+      <li>
+        <span class="requirement-icon" id="lowercaseIcon">❌</span>
+        <span>至少一个小写字母 (a-z)</span>
+      </li>
+      <li>
+        <span class="requirement-icon" id="numberIcon">❌</span>
+        <span>至少一个数字 (0-9)</span>
+      </li>
+      <li>
+        <span class="requirement-icon" id="specialIcon">✅</span>
+        <span>不能包含特殊符号</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const passwordInput = document.getElementById('passwordInput');
+  const uppercaseIcon = document.getElementById('uppercaseIcon');
+  const lowercaseIcon = document.getElementById('lowercaseIcon');
+  const numberIcon = document.getElementById('numberIcon');
+  const specialIcon = document.getElementById('specialIcon');
+  const strengthFill = document.getElementById('strengthFill');
+
+  // 实时密码验证
+  passwordInput.addEventListener('input', function() {
+    const password = passwordInput.value;
+
+    // 检查大写字母
+    const hasUppercase = /[A-Z]/.test(password);
+    uppercaseIcon.textContent = hasUppercase ? '✅' : '❌';
+    uppercaseIcon.className = hasUppercase ? 'requirement-icon valid' : 'requirement-icon invalid';
+
+    // 检查小写字母
+    const hasLowercase = /[a-z]/.test(password);
+    lowercaseIcon.textContent = hasLowercase ? '✅' : '❌';
+    lowercaseIcon.className = hasLowercase ? 'requirement-icon valid' : 'requirement-icon invalid';
+
+    // 检查数字
+    const hasNumber = /[0-9]/.test(password);
+    numberIcon.textContent = hasNumber ? '✅' : '❌';
+    numberIcon.className = hasNumber ? 'requirement-icon valid' : 'requirement-icon invalid';
+
+    // 检查特殊字符
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+    specialIcon.textContent = hasSpecial ? '❌' : '✅';
+    specialIcon.className = hasSpecial ? 'requirement-icon invalid' : 'requirement-icon valid';
+
+    // 密码强度指示器
+    let strength = 0;
+    if (password.length > 0) strength += 25;
+    if (hasUppercase) strength += 25;
+    if (hasLowercase) strength += 25;
+    if (hasNumber) strength += 25;
+
+    strengthFill.style.width = strength + '%';
+
+    if (strength < 50) {
+      strengthFill.style.backgroundColor = '#e74c3c';
+    } else if (strength < 75) {
+      strengthFill.style.backgroundColor = '#f39c12';
+    } else {
+      strengthFill.style.backgroundColor = '#27ae60';
+    }
+  });
+
+  function validatePassword() {
+    const password = passwordInput.value;
+
+    // 使用正则表达式验证密码格式
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+
+    if (password === "") {
+      alert("密码不能为空！");
+      return;
+    }
+
+    if (!hasUppercase || !hasLowercase || !hasNumber || hasSpecial) {
+      let errorMessage = "密码格式错误：\n";
+
+      if (!hasUppercase) errorMessage += "• 缺少大写字母\n";
+      if (!hasLowercase) errorMessage += "• 缺少小写字母\n";
+      if (!hasNumber) errorMessage += "• 缺少数字\n";
+      if (hasSpecial) errorMessage += "• 不能包含特殊符号";
+
+      alert(errorMessage);
+    } else {
+      alert("密码格式正确！");
+    }
+  }
+
+  // 添加键盘事件支持
+  passwordInput.addEventListener('keyup', function(event) {
+    if (event.key === 'Enter') {
+      validatePassword();
+    }
+  });
+</script>
+</body>
+</html>

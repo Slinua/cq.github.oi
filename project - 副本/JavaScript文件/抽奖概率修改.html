@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸运抽奖系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .prize-item {
+            aspect-ratio: 1/1;
+            background: linear-gradient(145deg, #f5f7fa, #e4e7eb);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #e0e6ed;
+        }
+
+        .prize-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .prize-item.active {
+            background: linear-gradient(145deg, #ff6b6b, #ff3f3f);
+            animation: pulse 0.5s infinite alternate;
+            border-color: #ff3f3f;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        .prize-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #ff6b6b; /* 浅红色图标 */
+        }
+
+        .prize-name {
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 5px;
+            color: #2c3e50;
+        }
+
+        .start-btn {
+            grid-column: 3;
+            grid-row: 3;
+            background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .start-btn:active {
+            transform: translateY(1px);
+        }
+
+        .start-btn.stopped {
+            background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+        }
+
+        .result-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .result-container h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        #prizeResult {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e74c3c;
+            min-height: 40px;
+            margin: 15px 0;
+            transition: all 0.5s ease;
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .instructions ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .instructions i {
+            color: #ff6b6b;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff6b6b;
+            opacity: 0;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-gap: 10px;
+            }
+
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .prize-name {
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>幸运抽奖系统</h1>
+        <p>点击"开始"按钮，随机抽取幸运奖品！</p>
+    </div>
+
+    <div class="grid-container" id="prizeGrid">
+        <!-- 第一行 -->
+        <div class="prize-item" data-prize="奖品1">
+            <div class="prize-icon"><i class="fas fa-gem"></i></div>
+            <div class="prize-name">奖品1</div>
+        </div>
+        <div class="prize-item" data-prize="奖品2">
+            <div class="prize-icon"><i class="fas fa-gift"></i></div>
+            <div class="prize-name">奖品2</div>
+        </div>
+        <div class="prize-item" data-prize="奖品3">
+            <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+            <div class="prize-name">奖品3</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="参与奖">
+            <div class="prize-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="prize-name">参与奖</div>
+        </div>
+
+        <!-- 第二行 -->
+        <div class="prize-item" data-prize="奖品1">
+            <div class="prize-icon"><i class="fas fa-gem"></i></div>
+            <div class="prize-name">奖品1</div>
+        </div>
+        <div class="prize-item" data-prize="奖品2">
+            <div class="prize-icon"><i class="fas fa-gift"></i></div>
+            <div class="prize-name">奖品2</div>
+        </div>
+        <div class="prize-item" data-prize="奖品3">
+            <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+            <div class="prize-name">奖品3</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="参与奖">
+            <div class="prize-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="prize-name">参与奖</div>
+        </div>
+
+        <!-- 第三行 -->
+        <div class="prize-item" data-prize="奖品3">
+            <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+            <div class="prize-name">奖品3</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="start-btn" id="startBtn">
+            <div class="prize-icon"><i class="fas fa-play-circle"></i></div>
+            <div class="prize-name">开始</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="参与奖">
+            <div class="prize-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="prize-name">参与奖</div>
+        </div>
+
+        <!-- 第四行 -->
+        <div class="prize-item" data-prize="奖品3">
+            <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+            <div class="prize-name">奖品3</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="参与奖">
+            <div class="prize-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="prize-name">参与奖</div>
+        </div>
+        <div class="prize-item" data-prize="参与奖">
+            <div class="prize-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="prize-name">参与奖</div>
+        </div>
+
+        <!-- 第五行 -->
+        <div class="prize-item" data-prize="奖品3">
+            <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+            <div class="prize-name">奖品3</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="奖品3">
+            <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+            <div class="prize-name">奖品3</div>
+        </div>
+        <div class="prize-item" data-prize="奖品4">
+            <div class="prize-icon"><i class="fas fa-star"></i></div>
+            <div class="prize-name">奖品4</div>
+        </div>
+        <div class="prize-item" data-prize="参与奖">
+            <div class="prize-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="prize-name">参与奖</div>
+        </div>
+    </div>
+
+    <div class="result-container">
+        <h3>抽奖结果</h3>
+        <p>恭喜您获得：</p>
+        <div id="prizeResult">等待抽奖结果...</div>
+    </div>
+
+    <div class="instructions">
+        <h3>抽奖说明</h3>
+        <ul>
+            <li>
+                <i class="fas fa-info-circle"></i>
+                <span>点击"开始"按钮开始抽奖，按钮将变为"停止"</span>
+            </li>
+            <li>
+                <i class="fas fa-info-circle"></i>
+                <span>抽奖过程中，红色高亮的方块表示当前选中的奖品</span>
+            </li>
+            <li>
+                <i class="fas fa-info-circle"></i>
+                <span>点击"停止"按钮结束抽奖，显示最终获奖结果</span>
+            </li>
+            <li>
+                <i class="fas fa-info-circle"></i>
+                <span>奖品分布规则：已按要求布局奖品位置</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2023 幸运抽奖系统 | 祝您好运连连！</p>
+</div>
+
+<div class="celebration" id="celebration"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const startBtn = document.getElementById('startBtn');
+        const prizeItems = document.querySelectorAll('.prize-item');
+        const prizeResult = document.getElementById('prizeResult');
+        const celebration = document.getElementById('celebration');
+
+        // 中奖率配置（总和需为100%）
+        const PRIZE_RATES = [
+            { name: '奖品1', rate: 1 },
+            { name: '奖品2', rate: 5 },
+            { name: '奖品3', rate: 10 },
+            { name: '奖品4', rate: 20 },
+            { name: '参与奖', rate: 64 }
+        ];
+
+        let isRunning = false;
+        let currentActive = null;
+        let timer = null;
+        const FAST_SPEED = 100; // 全程快速选择的速度(毫秒)
+        let winningItem = null; // 中奖的格子
+
+        // 开始/停止抽奖
+        startBtn.addEventListener('click', function() {
+            if (!isRunning) {
+                // 开始新的抽奖，立即清除上一次的结果
+                if (winningItem) {
+                    winningItem.classList.remove('active');
+                    winningItem = null;
+                }
+
+                // 开始抽奖
+                isRunning = true;
+                startBtn.innerHTML = `
+                        <div class="prize-icon">
+                            <i class="fas fa-stop-circle"></i>
+                        </div>
+                        <div class="prize-name">停止</div>
+                    `;
+                startBtn.classList.add('stopped');
+                prizeResult.textContent = "抽奖中...";
+
+                // 开始快速随机选择（全程速度一致）
+                startSelection();
+            } else {
+                // 立即停止抽奖
+                isRunning = false;
+                clearInterval(timer);
+
+                // 隐藏当前高亮
+                if (currentActive) {
+                    currentActive.classList.remove('active');
+                }
+
+                // 根据中奖率计算结果
+                const winningPrize = calculateWinningPrize();
+
+                // 找到所有对应奖品的元素并随机选择一个显示
+                const winningItems = Array.from(prizeItems)
+                    .filter(item => item.getAttribute('data-prize') === winningPrize);
+
+                if (winningItems.length > 0) {
+                    // 随机选择一个中奖格子
+                    winningItem = winningItems[Math.floor(Math.random() * winningItems.length)];
+
+                    // 立即显示中奖结果
+                    showWinningResult(winningItem);
+                } else {
+                    prizeResult.textContent = "系统错误，请重试";
+                    console.error('错误：未找到中奖奖品对应的格子');
+                }
+            }
+        });
+
+        function startSelection() {
+            let lastIndex = -1;
+
+            timer = setInterval(() => {
+                // 移除之前的高亮
+                if (currentActive) {
+                    currentActive.classList.remove('active');
+                }
+
+                // 随机选择一个方块（排除开始按钮）
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * prizeItems.length);
+                } while (randomIndex === lastIndex || prizeItems[randomIndex] === startBtn);
+
+                lastIndex = randomIndex;
+                currentActive = prizeItems[randomIndex];
+                currentActive.classList.add('active');
+
+            }, FAST_SPEED); // 全程使用固定快速速度
+        }
+
+        function calculateWinningPrize() {
+            const total = PRIZE_RATES.reduce((acc, cur) => acc + cur.rate, 0);
+            const random = Math.random() * total;
+
+            let cumulative = 0;
+            for (const prize of PRIZE_RATES) {
+                cumulative += prize.rate;
+                if (random < cumulative) {
+                    return prize.name;
+                }
+            }
+            return PRIZE_RATES[PRIZE_RATES.length - 1].name; // 保底返回最后一个奖品
+        }
+
+        function showWinningResult(item) {
+            // 高亮显示中奖项
+            if (item) {
+                item.classList.add('active');
+                const prizeName = item.getAttribute('data-prize');
+                prizeResult.textContent = prizeName;
+
+                // 添加庆祝效果
+                createConfetti();
+            }
+
+            // 重置开始按钮
+            setTimeout(() => {
+                startBtn.innerHTML = `
+                        <div class="prize-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="prize-name">开始</div>
+                    `;
+                startBtn.classList.remove('stopped');
+            }, 2000);
+        }
+
+        function createConfetti() {
+            // 原有庆祝效果保持不变
+            celebration.style.opacity = "1";
+            celebration.innerHTML = '';
+
+            const colors = ['#ff6b6b', '#ff8e8e', '#ffb3b3', '#ffd1d1', '#ff6b6b', '#ff8e8e'];
+
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.opacity = "1";
+
+                celebration.appendChild(confetti);
+
+                // 添加动画
+                const animation = confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(${Math.random() * 100 + 50}vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 3000,
+                    easing: 'cubic-bezier(0,0.9,0.57,1)'
+                });
+
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+
+            // 3秒后隐藏庆祝效果
+            setTimeout(() => {
+                celebration.style.opacity = "0";
+            }, 3000);
+        }
+    });
+</script>
+</body>
+</html>

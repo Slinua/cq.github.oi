@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魅力重庆 - 景点</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 头部导航保持不变 -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">魅力重庆</a>
+                <button class="menu-toggle" aria-label="菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="attractions.html" class="active">景点</a></li>
+                    <li><a href="food.html">美食</a></li>
+                    <li><a href="culture.html">文化</a></li>
+                    <li><a href="transportation.html">交通</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero hero-small">
+            <div class="hero-content">
+                <h1>重庆景点</h1>
+                <p>探索山城独特的自然风光与人文景观</p>
+            </div>
+        </section>
+
+        <section class="attractions">
+            <div class="container">
+                <h2>重庆景点</h2>
+                <p class="section-subtitle">探索山城独特的自然风光与人文景观</p>
+                
+                <!-- 添加筛选按钮 -->
+                <div class="filter-buttons">
+                    <button class="btn filter-btn active" data-filter="all">全部</button>
+                    <button class="btn filter-btn" data-filter="popular">热门</button>
+                    <button class="btn filter-btn" data-filter="historical">历史</button>
+                    <button class="btn filter-btn" data-filter="natural">自然</button>
+                </div>
+                
+                <div class="attraction-grid">
+                    <div class="attraction-card" data-category="popular natural">
+                        <img src="../img/武隆.jpg" alt="武隆天生三桥">
+                        <h3>武隆天生三桥</h3>
+                        <p>国家5A级景区，喀斯特地貌的杰出代表，《变形金刚4》取景地。</p>
+                        <div class="attraction-tags">
+                            <span class="tag popular">热门</span>
+                            <span class="tag natural">自然</span>
+                        </div>
+                    </div>
+                    <div class="attraction-card" data-category="historical">
+                        <img src="../img/大足.jpg" alt="大足石刻">
+                        <h3>大足石刻</h3>
+                        <p>世界文化遗产，集中了唐末至南宋时期的摩崖石刻，艺术价值极高。</p>
+                        <div class="attraction-tags">
+                            <span class="tag historical">历史</span>
+                        </div>
+                    </div>
+                    <div class="attraction-card" data-category="natural">
+                        <img src="../img/仙女山.jpg" alt="仙女山">
+                        <h3>仙女山</h3>
+                        <p>重庆第一高原牧场，四季风景如画，夏季避暑、冬季滑雪的理想之地。</p>
+                        <div class="attraction-tags">
+                            <span class="tag natural">自然</span>
+                        </div>
+                    </div>
+                    <div class="attraction-card" data-category="popular historical">
+                        <img src="../img/洪崖洞.jpg" alt="洪崖洞">
+                        <h3>洪崖洞</h3>
+                        <p>巴渝传统建筑风貌的代表，依崖而建，集吊脚楼、山城步道等特色于一体。</p>
+                        <div class="attraction-tags">
+                            <span class="tag popular">热门</span>
+                            <span class="tag historical">历史</span>
+                        </div>
+                    </div>
+                    <div class="attraction-card" data-category="popular">
+                        <img src="../img/5746.jpg_wh860.jpg" alt="解放碑">
+                        <h3>解放碑</h3>
+                        <p>重庆市中心地标，周边商圈繁华，是重庆城市文化的象征。</p>
+                        <div class="attraction-tags">
+                            <span class="tag popular">热门</span>
+                        </div>
+                    </div>
+                    <div class="attraction-card" data-category="popular">
+                        <img src="../img/李子坝.jpg" alt="李子坝轻轨站">
+                        <h3>李子坝轻轨站</h3>
+                        <p>世界闻名的"轻轨穿楼"景观，展现山城立体交通的独特魅力。</p>
+                        <div class="attraction-tags">
+                            <span class="tag popular">热门</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 旅游小贴士和评论区域保持不变 -->
+        <section class="travel-tips">
+            <div class="container">
+                <h2>旅游小贴士</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>最佳旅游季节</h3>
+                        <p>重庆的春秋两季最为宜人，气候温和，是旅游的最佳时节。夏季较为炎热，但可以前往武隆、仙女山等高海拔地区避暑。</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>交通建议</h3>
+                        <p>城市内推荐使用轨道交通和公交车，方便快捷。前往郊区景点可以选择旅游专线或包车。</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>景点门票</h3>
+                        <p>许多景点在淡季会有优惠票价，建议提前在网上查询并购买，可以节省时间和金钱。</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>注意事项</h3>
+                        <p>重庆地形复杂，山路较多，请穿着舒适的鞋子。夏季请做好防晒和防暑准备，冬季注意保暖，雨季带好雨具。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="comments-section bg-light">
+            <div class="container">
+                <h2>游客评论</h2>
+                <div class="comment-form">
+                    <h3>发表你的评论</h3>
+                    <form id="comment-form">
+                        <div class="form-group">
+                            <label for="comment-name">昵称</label>
+                            <input type="text" id="comment-name" required placeholder="请输入你的昵称">
+                        </div>
+                        <div class="form-group">
+                            <label for="comment-text">评论内容</label>
+                            <textarea id="comment-text" required placeholder="分享你的旅行体验..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">提交评论</button>
+                    </form>
+                </div>
+                <div class="comments-list" id="comments-list">
+                    <!-- 评论将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚保持不变 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>探索山城重庆的美丽风光、独特文化和美食，让我们带您领略这座城市的魅力。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="attractions.html">景点</a></li>
+                        <li><a href="food.html">美食</a></li>
+                        <li><a href="culture.html">文化</a></li>
+                        <li><a href="transportation.html">交通</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：重庆市渝中区解放碑步行街88号</p>
+                    <p>电话：023-12345678</p>
+                    <p>邮箱：info@charminchongqing.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025魅力重庆 All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" aria-label="回到顶部">↑</button>
+
+    <script src="script.js"></script>
+	<script>
+		const filterButtons = document.querySelectorAll('.filter-btn');
+		const attractionCards = document.querySelectorAll('.attraction-card');
+		
+		filterButtons.forEach(button => {
+		    button.addEventListener('click', () => {
+		        // 更新按钮活动状态
+		        filterButtons.forEach(btn => btn.classList.remove('active'));
+		        button.classList.add('active');
+		        
+		        const filterValue = button.getAttribute('data-filter');
+		        
+		        // 筛选景点卡片
+		        attractionCards.forEach(card => {
+		            if (filterValue === 'all' || card.getAttribute('data-category').includes(filterValue)) {
+		                card.style.display = 'block';
+		            } else {
+		                card.style.display = 'none';
+		            }
+		        });
+		    });
+		});
+	</script>
+</body>
+</html>

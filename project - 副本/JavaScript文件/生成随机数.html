@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随机数生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5',
+            secondary: '#10B981',
+            accent: '#F59E0B',
+            neutral: '#1F2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+      @layer utilities {
+          .content-auto {
+              content-visibility: auto;
+          }
+          .shadow-inner-lg {
+              box-shadow: inset 0 2px 10px 0 rgba(0, 0, 0, 0.1);
+          }
+          .text-shadow {
+              text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          }
+          .transition-number {
+              transition: all 0.2s ease-out;
+          }
+      }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+<div class="max-w-md w-full mx-auto">
+  <!-- 主容器 -->
+  <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+    <!-- 标题 -->
+    <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-center text-neutral mb-6">
+      <i class="fa fa-random text-primary mr-2"></i>随机数生成器
+    </h1>
+
+    <!-- 结果显示区域 -->
+    <div class="bg-gray-50 rounded-xl p-8 mb-6 border border-gray-200 shadow-inner-lg">
+      <div id="result-container" class="flex items-center justify-center min-h-[120px]">
+        <span id="result" class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-neutral transition-number text-shadow">0</span>
+      </div>
+    </div>
+
+    <!-- 输入区域 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div class="space-y-2">
+        <label for="min" class="block text-sm font-medium text-gray-700">下限</label>
+        <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-arrow-down"></i>
+                        </span>
+          <input type="number" id="min" value="1" min="0" max="1000"
+                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all"
+                 placeholder="输入下限">
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label for="max" class="block text-sm font-medium text-gray-700">上限</label>
+        <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-arrow-up"></i>
+                        </span>
+          <input type="number" id="max" value="100" min="0" max="1000"
+                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all"
+                 placeholder="输入上限">
+        </div>
+      </div>
+    </div>
+
+    <!-- 按钮区域 -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <button id="startBtn" class="flex-1 bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+        <i class="fa fa-play mr-2"></i> 开始
+      </button>
+      <button id="stopBtn" class="flex-1 bg-accent hover:bg-accent/90 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl hover:-translate-y-0.5" disabled>
+        <i class="fa fa-stop mr-2"></i> 停止
+      </button>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <p class="text-center text-gray-500 text-sm mt-4">
+    <i class="fa fa-info-circle mr-1"></i> 请确保下限小于上限
+  </p>
+</div>
+
+<script>
+  // 获取DOM元素
+  const resultElement = document.getElementById('result');
+  const minInput = document.getElementById('min');
+  const maxInput = document.getElementById('max');
+  const startBtn = document.getElementById('startBtn');
+  const stopBtn = document.getElementById('stopBtn');
+
+  // 存储定时器ID
+  let intervalId = null;
+
+  // 生成随机数函数
+  function generateRandomNumber() {
+    const min = parseInt(minInput.value) || 0;
+    const max = parseInt(maxInput.value) || 100;
+
+    // 确保下限不大于上限
+    if (min > max) {
+      return min;
+    }
+
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // 开始随机变化
+  function startRandomizing() {
+    // 验证输入
+    const min = parseInt(minInput.value);
+    const max = parseInt(maxInput.value);
+
+    if (isNaN(min) || isNaN(max)) {
+      alert('请输入有效的数字！');
+      return;
+    }
+
+    if (min > max) {
+      alert('下限不能大于上限！');
+      return;
+    }
+
+    // 更新按钮状态
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+
+    // 添加视觉反馈
+    resultElement.classList.add('text-primary');
+
+    // 设置定时器
+    intervalId = setInterval(() => {
+      const randomNum = generateRandomNumber();
+      resultElement.textContent = randomNum;
+
+      // 添加数字变化的动画效果
+      resultElement.classList.add('scale-110');
+      setTimeout(() => {
+        resultElement.classList.remove('scale-110');
+      }, 100);
+    }, 200); // 每200毫秒更新一次
+  }
+
+  // 停止随机变化
+  function stopRandomizing() {
+    // 清除定时器
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+
+    // 更新按钮状态
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+
+    // 恢复视觉状态
+    resultElement.classList.remove('text-primary');
+  }
+
+  // 事件监听器
+  startBtn.addEventListener('click', startRandomizing);
+  stopBtn.addEventListener('click', stopRandomizing);
+
+  // 输入框验证
+  [minInput, maxInput].forEach(input => {
+    input.addEventListener('input', () => {
+      // 确保输入为数字
+      input.value = input.value.replace(/[^0-9]/g, '');
+
+      // 限制范围
+      if (input.value) {
+        const num = parseInt(input.value);
+        if (num < parseInt(input.min)) {
+          input.value = input.min;
+        } else if (num > parseInt(input.max)) {
+          input.value = input.max;
+        }
+      }
+    });
+  });
+
+  // 初始化显示
+  resultElement.textContent = generateRandomNumber();
+</script>
+</body>
+</html>

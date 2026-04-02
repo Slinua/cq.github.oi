@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魅力重庆 - 美食</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入Swiper轮播图库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">魅力重庆</a>
+                <button class="menu-toggle" aria-label="菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="attractions.html">景点</a></li>
+                    <li><a href="food.html" class="active">美食</a></li>
+                    <li><a href="culture.html">文化</a></li>
+                    <li><a href="transportation.html">交通</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero hero-small">
+            <div class="hero-content">
+                <h1>重庆美食</h1>
+                <p>探索麻辣鲜香的巴渝饮食文化</p>
+            </div>
+        </section>
+
+       <section class="food-section">
+           <div class="container">
+               <h2>重庆火锅</h2>
+               <p class="section-subtitle">作为重庆最具代表性的美食，重庆火锅以其麻辣鲜香的特点闻名于世</p>
+               
+               <!-- 修改后的火锅轮播图 -->
+               <div class="swiper hotpot-swiper">
+                   <div class="swiper-wrapper">
+                       <div class="swiper-slide">
+                           <div class="food-card">
+                               <img src="../img/九宫格.jpg" alt="九宫格火锅">
+                               <div class="food-card-content">
+                                   <h3>九宫格火锅</h3>
+                                   <p>重庆最具代表性的火锅形式，将锅底分成九格，可同时品尝多种口味。</p>
+                                   <div class="food-tags">
+                                       <span class="tag">麻辣</span>
+                                       <span class="tag">传统</span>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                       <div class="swiper-slide">
+                           <div class="food-card">
+                               <img src="../img/鸳鸯.jpg" alt="鸳鸯火锅">
+                               <div class="food-card-content">
+                                   <h3>鸳鸯火锅</h3>
+                                   <p>一锅两味，麻辣与清淡并存，满足不同口味的需求。</p>
+                                   <div class="food-tags">
+                                       <span class="tag">双味</span>
+                                       <span class="tag">创新</span>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                       <div class="swiper-slide">
+                           <div class="food-card">
+                               <img src="../img/老火锅.jpg" alt="老火锅">
+                               <div class="food-card-content">
+                                   <h3>老火锅</h3>
+                                   <p>遵循传统工艺，使用牛油、辣椒等多种香料熬制而成，香气四溢。</p>
+                                   <div class="food-tags">
+                                       <span class="tag">传统</span>
+                                       <span class="tag">牛油</span>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                       <!-- 新增一个火锅类型 -->
+                       <div class="swiper-slide">
+                           <div class="food-card">
+                               <img src="../img/毛肚.jpg" alt="毛肚火锅">
+                               <div class="food-card-content">
+                                   <h3>毛肚火锅</h3>
+                                   <p>以毛肚为主打食材，配以特制麻辣锅底，口感脆嫩，回味无穷。</p>
+                                   <div class="food-tags">
+                                       <span class="tag">特色</span>
+                                       <span class="tag">毛肚</span>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+                   <!-- 添加分页器和导航按钮 -->
+                   <div class="swiper-pagination"></div>
+                   <div class="swiper-button-prev"></div>
+                   <div class="swiper-button-next"></div>
+               </div>
+           </div>
+       </section>
+        <section class="food-section bg-light">
+            <div class="container">
+                <h2>特色小吃</h2>
+                <p class="section-subtitle">重庆的街头巷尾藏着众多令人回味的特色小吃</p>
+                
+                <!-- 小吃轮播图 -->
+                <div class="swiper snack-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="food-card">
+                                <img src="../img/小面.jpg" alt="重庆小面">
+                                <h3>重庆小面</h3>
+                                <p>麻辣鲜香的面条，配以特制的调料和浇头，是重庆人的早餐首选。</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="food-card">
+                                <img src="../img/酸辣粉.jpg" alt="酸辣粉">
+                                <h3>酸辣粉</h3>
+                                <p>以红薯粉为主料，配以酸辣调料，口感独特，风味十足。</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="food-card">
+                                <img src="../img/串串香.jpg" alt="串串香">
+                                <h3>串串香</h3>
+                                <p>将各种食材串在竹签上，蘸着麻辣调料食用，方便又美味。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 添加分页器和导航按钮 -->
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="food-recommendations">
+            <div class="container">
+                <h2>美食聚集地</h2>
+                <div class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <h3>解放碑美食街</h3>
+                        <p>位于重庆市中心，聚集了各种高中低档餐厅，从街头小吃到高档餐厅应有尽有。</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <h3>磁器口古镇</h3>
+                        <p>这里有许多传统小吃，如陈麻花、毛血旺、鸡杂等，可以一次性品尝多种重庆特色美食。</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <h3>南山一棵树</h3>
+                        <p>这里不仅可以俯瞰重庆夜景，还有许多特色餐厅，提供正宗的重庆菜肴。</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <h3>洪崖洞</h3>
+                        <p>集合了众多美食店铺，既可以品尝美食，又能欣赏两江夜景，一举两得。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>探索山城重庆的美丽风光、独特文化和美食，让我们带您领略这座城市的魅力。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="attractions.html">景点</a></li>
+                        <li><a href="food.html">美食</a></li>
+                        <li><a href="culture.html">文化</a></li>
+                        <li><a href="transportation.html">交通</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>地址：重庆市渝中区解放碑步行街88号</p>
+                    <p>电话：023-12345678</p>
+                    <p>邮箱：info@charminchongqing.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025魅力重庆 All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" aria-label="回到顶部">↑</button>
+
+    <script src="script.js"></script>
+    <script>
+        // 更新火锅轮播图初始化
+        const hotpotSwiper = new Swiper('.hotpot-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.hotpot-swiper .swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            navigation: {
+                nextEl: '.hotpot-swiper .swiper-button-next',
+                prevEl: '.hotpot-swiper .swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            }
+        });
+        // 初始化小吃轮播图
+        const snackSwiper = new Swiper('.snack-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            pagination: {
+                el: '.snack-swiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.snack-swiper .swiper-button-next',
+                prevEl: '.snack-swiper .swiper-button-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            }
+        });
+    </script>
+</body>
+</html>
